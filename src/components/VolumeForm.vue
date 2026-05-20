@@ -77,52 +77,61 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit()" class="volume-form">
-    <FormField>
-      <template #label> <label for="volume-name">Наименование</label> </template>
-      <template #content>
-        <input type="text" id="volume-name" v-model="name" v-bind="nameProps" />
-      </template>
-      <template #error>
-        <div class="error" id="name-error">{{ formErrors.name }}</div>
-      </template>
-    </FormField>
-    <FormField>
-      <template #label> <label for="volume-type">Тип</label> </template>
-      <template #content>
-        <select id="volume-type" v-model="type" v-bind="typeProps">
-          <option value="block">Block</option>
+  <div class="form-container">
+    <form @submit.prevent="handleSubmit()" class="volume-form">
+      <FormField>
+        <template #label> <label for="volume-name">Наименование</label> </template>
+        <template #content>
+          <input type="text" id="volume-name" v-model="name" v-bind="nameProps" />
+        </template>
+        <template #error>
+          <div class="error" id="name-error">{{ formErrors.name }}</div>
+        </template>
+      </FormField>
+      <FormField>
+        <template #label> <label for="volume-type">Тип</label> </template>
+        <template #content>
+          <select id="volume-type" v-model="type" v-bind="typeProps">
+            <option value="block">Block</option>
 
-          <option value="file">File</option>
-        </select>
-      </template>
-      <template #error>
-        <div class="error" id="type-error">{{ formErrors.type }}</div>
-      </template>
-    </FormField>
-    <FormField>
-      <template #label> <label for="volume-size">Размер</label> </template>
-      <template #content>
-        <input type="number" id="volume-size" v-model.number="size" v-bind="sizeProps" />
-        <select id="volume-size-unit" v-model="sizeUnit">
-          <option v-for="unit in sizeUnits" :key="unit.shortSymbol" :value="unit.shortSymbol">
-            {{ unit.symbol }}
-          </option>
-        </select>
-      </template>
-      <template #error>
-        <div class="error" id="size-error">{{ formErrors.size }}</div>
-      </template>
-    </FormField>
-    <button type="submit">{{ isSubmitLoading ? 'Загрузка...' : 'Сохранить' }}</button>
-  </form>
+            <option value="file">File</option>
+          </select>
+        </template>
+        <template #error>
+          <div class="error" id="type-error">{{ formErrors.type }}</div>
+        </template>
+      </FormField>
+      <FormField>
+        <template #label> <label for="volume-size">Размер</label> </template>
+        <template #content>
+          <input type="number" id="volume-size" v-model.number="size" v-bind="sizeProps" />
+          <select id="volume-size-unit" v-model="sizeUnit">
+            <option v-for="unit in sizeUnits" :key="unit.shortSymbol" :value="unit.shortSymbol">
+              {{ unit.symbol }}
+            </option>
+          </select>
+        </template>
+        <template #error>
+          <div class="error" id="size-error">{{ formErrors.size }}</div>
+        </template>
+      </FormField>
+      <button type="submit">{{ isSubmitLoading ? 'Загрузка...' : 'Сохранить' }}</button>
+    </form>
 
-  <div class="result" v-if="result">
-    <pre>{{ result }}</pre>
+    <div class="result" v-if="result">
+      <pre>{{ result }}</pre>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.form-container {
+  display: flex;
+  @media (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
 .volume-form {
   display: flex;
   flex-direction: column;
@@ -157,7 +166,7 @@ const handleSubmit = async () => {
 }
 
 button {
-  max-width: 100px;
+  max-width: 150px;
   margin: 0 auto;
   padding: 10px;
   border: 1px solid #ccc;
@@ -166,6 +175,9 @@ button {
   color: #333;
   font-size: 16px;
   font-weight: bold;
+}
+button:active {
+  background-color: #e0e0e0;
 }
 
 .result {
