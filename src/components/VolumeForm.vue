@@ -114,7 +114,7 @@ const handleSubmit = async () => {
     <button type="submit">{{ isSubmitLoading ? 'Loading...' : 'Submit' }}</button>
   </form>
   <div class="result" v-if="result">
-    <pre :style="{ textAlign: 'left' }">{{ result }}</pre>
+    <pre>{{ result }}</pre>
   </div>
 </template>
 
@@ -168,5 +168,6 @@ button {
   padding: 1rem;
   max-width: 600px;
   margin: 0 auto;
+  text-align: left;
 }
 </style>
