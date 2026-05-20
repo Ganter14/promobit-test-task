@@ -8,10 +8,10 @@ const { numeralSystem } = useNumeralSystem()
 <template>
   <main>
     <div class="numeral-system-selector">
-      <label for="numeral-system">Numeral System</label>
+      <label for="numeral-system">Система измерения</label>
       <select id="numeral-system" v-model="numeralSystem">
-        <option value="decimal">Decimal</option>
-        <option value="binary">Binary</option>
+        <option value="decimal">Десятичная</option>
+        <option value="binary">Двоичная</option>
       </select>
     </div>
     <h1>Volume Form</h1>

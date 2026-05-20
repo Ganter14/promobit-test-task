@@ -28,8 +28,8 @@ describe('VolumeForm', () => {
     const sizeError = wrapper.find('#size-error')
     await vi.waitFor(
       () => {
-        expect(nameError.text()).toContain('Name is required')
-        expect(sizeError.text()).toContain('Size is required')
+        expect(nameError.text()).toContain('Наименование обязательно')
+        expect(sizeError.text()).toContain('Размер обязателен')
         expect(wrapper.find('.result').exists()).toBe(false)
       },
       { interval: 1 },
@@ -69,15 +69,15 @@ describe('VolumeForm', () => {
         { interval: 1 },
       )
     }
-    await testName('', 'Name is required')
-    await testName('#####', 'Name must contain only letters, numbers and dashes')
+    await testName('', 'Наименование обязательно')
+    await testName('#####', 'Наименование должно содержать только латинские буквы, цифры и тире')
     await testName('good-name', '')
     vi.mocked(mockApi.checkName).mockResolvedValue({ unique: false })
-    await testName('fast-storage', 'Name is not unique')
+    await testName('fast-storage', 'Наименование не уникально')
     vi.mocked(mockApi.checkName).mockRejectedValue(new Error('Internal Server Error'))
     await testName('test-volume', 'Internal Server Error')
     vi.mocked(mockApi.checkName).mockRejectedValue(undefined)
-    await testName('test-volume', 'An unknown error occurred')
+    await testName('test-volume', 'Неизвестная ошибка')
   })
 
   test('VolumeForm валидация size', async () => {
@@ -91,12 +91,12 @@ describe('VolumeForm', () => {
         { interval: 1 },
       )
     }
-    await testSize(undefined, 'Size is required')
-    await testSize(null, 'Size is required')
-    await testSize('', 'Size is required')
-    await testSize(0, 'Size must be greater than 0')
-    await testSize(-1, 'Size must be greater than 0')
-    await testSize(NaN, 'Size must be greater than 0')
+    await testSize(undefined, 'Размер обязателен')
+    await testSize(null, 'Размер обязателен')
+    await testSize('', 'Размер обязателен')
+    await testSize(0, 'Размер должен быть больше 0')
+    await testSize(-1, 'Размер должен быть больше 0')
+    await testSize(NaN, 'Размер должен быть больше 0')
     await testSize(100, '')
   })
 

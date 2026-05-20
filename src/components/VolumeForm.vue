@@ -11,22 +11,22 @@ import { useNumeralSystem } from '../composables/useNumeralSystem'
 const { sizeUnits, getMultiplier } = useNumeralSystem()
 
 const nameSchema = z
-  .string('Name is required')
-  .min(1, 'Name is required')
-  .regex(/^[a-zA-Z0-9-]+$/, 'Name must contain only letters, numbers and dashes')
+  .string('Наименование обязательно')
+  .min(1, 'Наименование обязательно')
+  .regex(/^[a-zA-Z0-9-]+$/, 'Наименование должно содержать только латинские буквы, цифры и тире')
   .superRefine(async (name, ctx) => {
     try {
       const { unique } = await mockApi.checkName(name)
       if (!unique) {
         ctx.addIssue({
           code: 'custom',
-          message: 'Name is not unique',
+          message: 'Наименование не уникально',
         })
       }
     } catch (error) {
       ctx.addIssue({
         code: 'custom',
-        message: error instanceof Error ? error.message : 'An unknown error occurred',
+        message: error instanceof Error ? error.message : 'Неизвестная ошибка',
       })
     }
   })
@@ -35,7 +35,7 @@ const schema = toTypedSchema(
   z.object({
     name: nameSchema,
     type: z.enum(['file', 'block']),
-    size: z.number('Size is required').min(1, 'Size must be greater than 0'),
+    size: z.number('Размер обязателен').min(1, 'Размер должен быть больше 0'),
   }),
 )
 
@@ -79,7 +79,7 @@ const handleSubmit = async () => {
 <template>
   <form @submit.prevent="handleSubmit()" class="volume-form">
     <FormField>
-      <template #label> <label for="volume-name">Name</label> </template>
+      <template #label> <label for="volume-name">Наименование</label> </template>
       <template #content>
         <input type="text" id="volume-name" v-model="name" v-bind="nameProps" />
       </template>
@@ -88,7 +88,7 @@ const handleSubmit = async () => {
       </template>
     </FormField>
     <FormField>
-      <template #label> <label for="volume-type">Type</label> </template>
+      <template #label> <label for="volume-type">Тип</label> </template>
       <template #content>
         <select id="volume-type" v-model="type" v-bind="typeProps">
           <option value="block">Block</option>
@@ -101,7 +101,7 @@ const handleSubmit = async () => {
       </template>
     </FormField>
     <FormField>
-      <template #label> <label for="volume-size">Size</label> </template>
+      <template #label> <label for="volume-size">Размер</label> </template>
       <template #content>
         <input type="number" id="volume-size" v-model.number="size" v-bind="sizeProps" />
         <select id="volume-size-unit" v-model="sizeUnit">
@@ -114,7 +114,7 @@ const handleSubmit = async () => {
         <div class="error" id="size-error">{{ formErrors.size }}</div>
       </template>
     </FormField>
-    <button type="submit">{{ isSubmitLoading ? 'Loading...' : 'Submit' }}</button>
+    <button type="submit">{{ isSubmitLoading ? 'Загрузка...' : 'Сохранить' }}</button>
   </form>
 
   <div class="result" v-if="result">
