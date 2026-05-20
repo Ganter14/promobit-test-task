@@ -43,7 +43,7 @@ const {errors: formErrors, defineField, validate } = useForm({
   }
 })
 
-const [name, nameProps] = defineField('name', { validateOnModelUpdate: false})
+const [name, nameProps] = defineField('name', { validateOnInput: false, validateOnModelUpdate: false, validateOnChange: false })
 const [type, typeProps] = defineField('type')
 const [size, sizeProps] = defineField('size')
 
@@ -75,7 +75,7 @@ const handleSubmit = async () => {
         <input type="text" id="volume-name" v-model="name" v-bind="nameProps"/>
       </template>
       <template #error>
-        <div class="error">{{ formErrors.name }}</div>
+        <div class="error" id="name-error">{{ formErrors.name }}</div>
       </template>
     </FormField>
 
@@ -91,7 +91,7 @@ const handleSubmit = async () => {
         </select>
       </template>
       <template #error>
-        <div class="error">{{ formErrors.type }}</div>
+        <div class="error" id="type-error">{{ formErrors.type }}</div>
       </template>
     </FormField>
 
@@ -107,7 +107,7 @@ const handleSubmit = async () => {
         </select>
       </template>
       <template #error>
-        <div class="error">{{ formErrors.size }}</div>
+        <div class="error" id="size-error">{{ formErrors.size }}</div>
       </template>
     </FormField>
 
