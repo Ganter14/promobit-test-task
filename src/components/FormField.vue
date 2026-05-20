@@ -2,8 +2,10 @@
   <div class="form-field-container">
     <div class="form-field">
       <div class="label"><slot name="label" /></div>
+
       <div class="content"><slot name="content" /></div>
     </div>
+
     <div class="error"><slot name="error" /></div>
   </div>
 </template>

@@ -1,49 +1,60 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import type { Volume } from '../models/Volume';
-import { mockApi } from '../api/mock';
-import FormField from './FormField.vue';
-import { toTypedSchema } from '@vee-validate/zod';
-import { z } from 'zod';
-import { useForm } from 'vee-validate';
-import { useNumeralSystem } from '../composables/useNumeralSystem';
+import { ref } from 'vue'
+import type { Volume } from '../models/Volume'
+import { mockApi } from '../api/mock'
+import FormField from './FormField.vue'
+import { toTypedSchema } from '@vee-validate/zod'
+import { z } from 'zod'
+import { useForm } from 'vee-validate'
+import { useNumeralSystem } from '../composables/useNumeralSystem'
 
-const { sizeUnits, getMultiplier } = useNumeralSystem();
+const { sizeUnits, getMultiplier } = useNumeralSystem()
 
-const nameSchema = z.string('Name is required')
-                    .min(1, 'Name is required')
-                    .regex(/^[a-zA-Z0-9-]+$/, 'Name must contain only letters, numbers and dashes')
-                    .superRefine(async (name, ctx) => {
-                      try {
-                        const { unique } = await mockApi.checkName(name)
-                        if (!unique) {
-                          ctx.addIssue({
-                            code: 'custom',
-                            message: 'Name is not unique',
-                          })
-                        }
-                      } catch (error) {
-                        ctx.addIssue({
-                          code: 'custom',
-                          message: error instanceof Error ? error.message : 'An unknown error occurred',
-                        })
-                      }
-                    })
+const nameSchema = z
+  .string('Name is required')
+  .min(1, 'Name is required')
+  .regex(/^[a-zA-Z0-9-]+$/, 'Name must contain only letters, numbers and dashes')
+  .superRefine(async (name, ctx) => {
+    try {
+      const { unique } = await mockApi.checkName(name)
+      if (!unique) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Name is not unique',
+        })
+      }
+    } catch (error) {
+      ctx.addIssue({
+        code: 'custom',
+        message: error instanceof Error ? error.message : 'An unknown error occurred',
+      })
+    }
+  })
 
-const schema = toTypedSchema(z.object({
-  name: nameSchema,
-  type: z.enum(['file', 'block']),
-  size: z.number('Size is required').min(1, 'Size must be greater than 0'),
-}))
+const schema = toTypedSchema(
+  z.object({
+    name: nameSchema,
+    type: z.enum(['file', 'block']),
+    size: z.number('Size is required').min(1, 'Size must be greater than 0'),
+  }),
+)
 
-const {errors: formErrors, defineField, validate } = useForm({
+const {
+  errors: formErrors,
+  defineField,
+  validate,
+} = useForm({
   validationSchema: schema,
   initialValues: {
     type: 'block',
-  }
+  },
 })
 
-const [name, nameProps] = defineField('name', { validateOnInput: false, validateOnModelUpdate: false, validateOnChange: false })
+const [name, nameProps] = defineField('name', {
+  validateOnInput: false,
+  validateOnModelUpdate: false,
+  validateOnChange: false,
+})
 const [type, typeProps] = defineField('type')
 const [size, sizeProps] = defineField('size')
 
@@ -68,25 +79,20 @@ const handleSubmit = async () => {
 <template>
   <form @submit.prevent="handleSubmit()" class="volume-form">
     <FormField>
-      <template #label>
-        <label for="volume-name">Name</label>
-      </template>
+      <template #label> <label for="volume-name">Name</label> </template>
       <template #content>
-        <input type="text" id="volume-name" v-model="name" v-bind="nameProps"/>
+        <input type="text" id="volume-name" v-model="name" v-bind="nameProps" />
       </template>
       <template #error>
         <div class="error" id="name-error">{{ formErrors.name }}</div>
       </template>
     </FormField>
-
-
     <FormField>
-      <template #label>
-        <label for="volume-type">Type</label>
-      </template>
+      <template #label> <label for="volume-type">Type</label> </template>
       <template #content>
         <select id="volume-type" v-model="type" v-bind="typeProps">
           <option value="block">Block</option>
+
           <option value="file">File</option>
         </select>
       </template>
@@ -94,25 +100,23 @@ const handleSubmit = async () => {
         <div class="error" id="type-error">{{ formErrors.type }}</div>
       </template>
     </FormField>
-
-
     <FormField>
-      <template #label>
-        <label for="volume-size">Size</label>
-      </template>
+      <template #label> <label for="volume-size">Size</label> </template>
       <template #content>
         <input type="number" id="volume-size" v-model.number="size" v-bind="sizeProps" />
         <select id="volume-size-unit" v-model="sizeUnit">
-          <option v-for="unit in sizeUnits" :key="unit.shortSymbol" :value="unit.shortSymbol">{{ unit.symbol }}</option>
+          <option v-for="unit in sizeUnits" :key="unit.shortSymbol" :value="unit.shortSymbol">
+            {{ unit.symbol }}
+          </option>
         </select>
       </template>
       <template #error>
         <div class="error" id="size-error">{{ formErrors.size }}</div>
       </template>
     </FormField>
-
     <button type="submit">{{ isSubmitLoading ? 'Loading...' : 'Submit' }}</button>
   </form>
+
   <div class="result" v-if="result">
     <pre>{{ result }}</pre>
   </div>
@@ -143,7 +147,8 @@ const handleSubmit = async () => {
     min-width: 50px;
     text-align: left;
   }
-  input, select {
+  input,
+  select {
     padding: 0.5rem;
     border: 1px solid #ccc;
     border-radius: 5px;

@@ -2,7 +2,7 @@
 import VolumeForm from './components/VolumeForm.vue'
 import { useNumeralSystem } from './composables/useNumeralSystem'
 
-const { numeralSystem} = useNumeralSystem()
+const { numeralSystem } = useNumeralSystem()
 </script>
 
 <template>
